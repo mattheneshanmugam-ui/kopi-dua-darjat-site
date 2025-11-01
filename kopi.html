@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Dua Darjat - Full Website Structure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Yellow, White, Black Palette */
+        :root {
+            --kdd-light-bg: #FFFFFF;        /* Main Light Background (Pure White) */
+            --kdd-accent-bg: #FFC107;       /* Primary Accent Background (Bright Yellow) */
+            --kdd-dark-text: #1A1A1A;       /* Primary Text Color (Near Black) */
+            --kdd-muted-text: #666666;      /* Muted Secondary Text (Mid Gray) */
+            --kdd-card-bg: #FFFFFF;         /* Card Background (Pure White for readability) */
+            --kdd-border: #AAAAAA;          /* Border/Divider Color */
+        }
+        
+        /* Utility Classes using the new palette */
+        .text-kdd-dark { color: var(--kdd-dark-text); }
+        .text-kdd-muted { color: var(--kdd-muted-text); }
+        .bg-kdd-accent { background-color: var(--kdd-accent-bg); }
+        .bg-kdd-light-bg { background-color: var(--kdd-light-bg); }
+        .border-kdd-dark { border-color: var(--kdd-dark-text); }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--kdd-accent-bg); 
+            color: var(--kdd-dark-text);
+            transition: background-color 0.3s;
+            scroll-behavior: smooth; /* Smooth scrolling for navigation */
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900; 
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--kdd-dark-text); 
+        }
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 4rem;
+            }
+        }
+        
+        /* Menu item cards: White for high contrast */
+        .menu-item-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            background-color: var(--kdd-card-bg); 
+            border: 1px solid #E5E5E5; 
+            border-radius: 1rem;
+            color: var(--kdd-dark-text); 
+        }
+        .menu-item-card:hover {
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px rgba(26, 26, 26, 0.2); 
+        }
+
+        /* Header link hover state */
+        .nav-link:hover {
+            color: var(--kdd-dark-text);
+            border-bottom: 2px solid var(--kdd-dark-text);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation (Fixed on White Background) -->
+    <header class="sticky top-0 z-50 bg-kdd-light-bg/95 backdrop-blur-sm shadow-xl border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Brand name in Dark Text -->
+            <a href="#homepage" class="text-3xl font-black text-kdd-dark tracking-tighter">KOPI DUA <span class="text-kdd-accent">DARJAT</span></a>
+            <nav class="hidden md:flex space-x-8 text-sm font-semibold text-kdd-dark">
+                <a href="#menu" class="nav-link pb-1 transition duration-150">Menu</a>
+                <a href="#story" class="nav-link pb-1 transition duration-150">Our Story</a>
+                <a href="#franchise" class="nav-link pb-1 transition duration-150">Franchise Business</a>
+            </nav>
+            <!-- CTA Button: Find Our Outlet (Replaces Order Pickup) -->
+            <a href="#locations" class="md:text-sm font-bold border-2 border-kdd-dark text-kdd-dark px-6 py-2 rounded-full hover:bg-kdd-dark hover:text-white transition duration-150 shadow-lg">
+                Find Our Outlet
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. Homepage / Hero Section (Accent Yellow Background) -->
+    <section id="homepage" class="min-h-[80vh] flex items-center justify-center p-4 text-center border-b-8 border-kdd-dark/20 bg-kdd-accent">
+        <div class="max-w-4xl space-y-6 p-6">
+            <h1 class="text-6xl sm:text-7xl md:text-8xl font-black leading-none text-kdd-dark tracking-tighter">
+                Good Coffee for <span class="text-kdd-muted">Great Mornings.</span>
+            </h1>
+            <p class="text-xl text-kdd-dark">
+                **Kopi Dua Darjat** is where traditional **Kopitiam** flavors meet the modern coffee craft. Rich, aromatic, and always handcrafted.
+            </p>
+            <a href="#menu" class="inline-block mt-8 text-lg font-bold bg-kdd-dark text-white px-10 py-4 rounded-xl shadow-2xl hover:bg-opacity-90 transition duration-300 transform hover:scale-[1.02]">
+                Explore Our Menu
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. Menu Section (White Background for Content) -->
+    <section id="menu" class="py-20 bg-kdd-light-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-center mb-16 text-kdd-dark"><span class="text-kdd-muted">The Full</span> Menu.</h2>
+
+            <!-- Tab Navigation (High-Contrast Look) - Removed 'Nak Makan' tab -->
+            <div id="menu-tabs" class="flex justify-center space-x-4 mb-12 flex-wrap">
+                <button data-target="all" class="menu-tab text-sm sm:text-base font-bold px-4 py-2 rounded-full bg-kdd-dark text-white shadow-lg transition">All Series</button>
+                <button data-target="nak-kopi" class="menu-tab text-sm sm:text-base font-bold px-4 py-2 rounded-full border-2 border-kdd-dark text-kdd-dark hover:bg-kdd-dark hover:text-white transition">Nak Kopi</button>
+                <button data-target="taknak-kopi" class="menu-tab text-sm sm:text-base font-bold px-4 py-2 rounded-full border-2 border-kdd-dark text-kdd-dark hover:bg-kdd-dark hover:text-white transition">Taknak Kopi</button>
+                <!-- Nak Makan tab removed -->
+                <button data-target="seasonal" class="menu-tab text-sm sm:text-base font-bold px-4 py-2 rounded-full border-2 border-kdd-dark text-kdd-dark hover:bg-kdd-dark hover:text-white transition">Seasonal</button>
+            </div>
+
+            <div id="menu-content" class="bg-kdd-accent/10 p-6 rounded-2xl shadow-inner">
+                <!-- NAK KOPI Series -->
+                <div id="nak-kopi" class="menu-series space-y-12">
+                    <h3 class="text-4xl font-bold border-b-2 border-kdd-dark pb-3 mb-6 text-kdd-dark">NAK KOPI (Want Coffee)</h3>
+
+                    <!-- DUA DARJAT SERIES -->
+                    <div class="menu-category">
+                        <h4 class="text-2xl font-extrabold text-kdd-dark mb-4">DUA DARJAT SERIES <span class="text-sm text-kdd-muted">(Hot / Cold Mix)</span></h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Darjat Latte</p>
+                                    <p class="text-sm text-kdd-muted">Kopi susu latte dengan pilihan sirap berprisa dari Kopi Dua Darjat</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Darjat Vanilla</p>
+                                    <p class="text-sm text-kdd-muted">Classic vanilla-infused latte</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Darjat Hazel</p>
+                                    <p class="text-sm text-kdd-muted">Hazelnut flavored latte</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Darjat Butterscotch</p>
+                                    <p class="text-sm text-kdd-muted">Rich butterscotch flavored latte</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Darjat Borneo</p>
+                                    <p class="text-sm text-kdd-muted">dengan sirap Gula Apong Sarawak</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Darjat Malaya</p>
+                                    <p class="text-sm text-kdd-muted">kopi susu dan aisin pekat</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 8</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Darjat Manis</p>
+                                    <p class="text-sm text-kdd-muted">kopi susu tanpa gula/sirap</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 8</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Darjat Melayu</p>
+                                    <p class="text-sm text-kdd-muted">kopi hitam dan sirap vanilla</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 8</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KOPITIAM SERIES -->
+                    <div class="menu-category">
+                        <h4 class="text-2xl font-extrabold text-kdd-dark mb-4 mt-8">KOPITIAM SERIES <span class="text-sm text-kdd-muted">(Hot / Cold Mix)</span></h4>
+                        <p class="text-sm text-kdd-muted">Kopi kampung yang lebih pekat dan ekstra kaw</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Kopi Warisan</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 8</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Kopi Karim</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 8</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Kopi Melayu</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ESPRESSO SERIES -->
+                    <div class="menu-category">
+                        <h4 class="text-2xl font-extrabold text-kdd-dark mb-4 mt-8">ESPRESSO SERIES <span class="text-sm text-kdd-muted">(Hot / Cold Mix)</span></h4>
+                        <p class="text-sm text-kdd-muted">Kopi espresso menggunakan 100% biji kopi asli</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Americano</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 7</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Latté</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Creamy Latté</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Borneo Latté</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Café Limone</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Mocha</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Dark Mocha</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 11</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Dirty Matcha</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 11</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADD-ONS -->
+                    <div class="menu-category">
+                        <h4 class="text-2xl font-extrabold text-kdd-dark mb-4 mt-8">ADD-ONS</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                            <!-- Add-on cards use the Yellow mid-bg with Dark text -->
+                            <div class="p-3 rounded-xl border-2 border-kdd-dark/40 bg-kdd-accent text-kdd-dark">Caramel Drizzle <span class="text-kdd-dark font-bold">+RM 1</span></div>
+                            <div class="p-3 rounded-xl border-2 border-kdd-dark/40 bg-kdd-accent text-kdd-dark">Espresso Shot <span class="text-kdd-dark font-bold">+RM 2</span></div>
+                            <div class="p-3 rounded-xl border-2 border-kdd-dark/40 bg-kdd-accent text-kdd-dark">Add Syrup <span class="text-kdd-dark font-bold">+RM 1</span></div>
+                            <div class="p-3 rounded-xl border-2 border-kdd-dark/40 bg-kdd-accent text-kdd-dark">Sweet Foam <span class="text-kdd-dark font-bold">+RM 2</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAKNAK KOPI Series -->
+                <div id="taknak-kopi" class="menu-series space-y-12 hidden">
+                    <h3 class="text-4xl font-bold border-b-2 border-kdd-dark pb-3 mb-6 text-kdd-dark">TAKNAK KOPI (Don't Want Coffee)</h3>
+
+                    <!-- COKLAT SERIES -->
+                    <div class="menu-category">
+                        <h4 class="text-2xl font-extrabold text-kdd-dark mb-4">COKLAT SERIES <span class="text-sm text-kdd-muted">(Hot / Cold Mix)</span></h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Coklat Artisan</p>
+                                    <p class="text-sm text-kdd-muted">Minuman coklat premium Kopi Dua Darjat</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Makha</p>
+                                    <p class="text-sm text-kdd-muted">mocha versi Kopi Dua Darjat. Campuran kopi dan coklat</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Triple Choc Makha</p>
+                                    <p class="text-sm text-kdd-muted">makha dengan ekstra coklat</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Coklat Caramel</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MATCHA SERIES -->
+                    <div class="menu-category">
+                        <h4 class="text-2xl font-extrabold text-kdd-dark mb-4 mt-8">MATCHA SERIES <span class="text-sm text-kdd-muted">(Hot / Cold Mix)</span></h4>
+                        <p class="text-sm text-kdd-muted">Minuman matcha menggunakan 100% serbuk matcha asli</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Matcha</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 8</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Matchaa Latte</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Choc Matchaa</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Kopi Matchaa</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Matchaa Caramel</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MENET SERIES -->
+                    <div class="menu-category">
+                        <h4 class="text-2xl font-extrabold text-kdd-dark mb-4 mt-8">MENET SERIES <span class="text-sm text-kdd-muted">(Cold Only)</span></h4>
+                        <p class="text-sm text-kdd-muted">Minuman sparkling berprisa dari Kopi Dua Darjat</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Le Menet</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 7</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Kopi Leman</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 7</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Matcha Leman</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Berrygo Menet</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Strawberry Menet</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Mango Menet</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Blueberry Menet</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Pomegranate Menet</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Rock Melon Menet</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NAK MAKAN Series REMOVED -->
+
+                <!-- SEASONAL SERIES -->
+                <div id="seasonal" class="menu-series space-y-12 hidden">
+                    <h3 class="text-4xl font-bold border-b-2 border-kdd-dark pb-3 mb-6 text-kdd-dark">MUSIMAN SERIES (Seasonal Delights)</h3>
+                    
+                    <div class="menu-category">
+                        <h4 class="text-2xl font-extrabold text-kdd-dark mb-4">AUTUMN SPECIALS <span class="text-sm text-kdd-muted">(Available September - November)</span></h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Cinnamon Dolce Latte</p>
+                                    <p class="text-sm text-kdd-muted">Espresso, steamed milk, cinnamon dolce syrup, topped with whip and spice.</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 13</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xl font-semibold">Gingerbread Cold Brew</p>
+                                    <p class="text-sm text-kdd-muted">Smooth cold brew infused with gingerbread spices and a splash of cream.</p>
+                                </div>
+                                <span class="text-xl font-bold text-kdd-accent">RM 12</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h4 class="text-2xl font-extrabold text-kdd-dark mb-4 mt-8">TROPICAL SUMMER <span class="text-sm text-kdd-muted">(Available March - May)</span></h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Iced Lychee Black Tea</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 10</span>
+                            </div>
+                            <div class="menu-item-card p-4 flex justify-between items-center">
+                                <p class="text-xl font-semibold">Mango & Cream Smoothie</p>
+                                <span class="text-xl font-bold text-kdd-accent">RM 11</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 3. Our Story Section (White Background) -->
+    <section id="story" class="py-20 bg-kdd-light-bg border-t-8 border-kdd-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div class="hidden md:block">
+                <!-- Placeholder Image (Light Background, Dark Text) -->
+                <img src="https://placehold.co/600x400/FFFFFF/1A1A1A?text=Kopi+Dua+Darjat+History" alt="Kopi Dua Darjat History Image" class="w-full h-auto object-cover rounded-xl shadow-lg border border-gray-300">
+            </div>
+            <div>
+                <h2 class="section-title text-kdd-dark mb-6">Our <span class="text-kdd-muted">Story.</span></h2>
+                <p class="text-lg text-kdd-dark mb-6">
+                    Kopi Dua Darjat began in the heart of Kuala Lumpur with a deep reverence for Malaysia's rich **Kopitiam heritage**. Our founder, a third-generation coffee enthusiast, set out to perfect the traditional roasting process and introduce it to a new, modern audience.
+                </p>
+                <p class="text-lg text-kdd-dark mb-6">
+                    We believe coffee is more than just a drink; it's a social pillar. Our name, **Dua Darjat**, signifies the bridge between the simple, beloved kampung coffee and the refined, modern café experience. It's about respecting the past while passionately brewing the future.
+                </p>
+                <!-- Button in Dark Black -->
+                <a href="#menu" class="inline-block mt-8 text-sm font-bold bg-kdd-dark text-white px-6 py-3 rounded-full hover:bg-gray-700 transition duration-300 shadow-xl">
+                    See Our Original Recipes
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Franchise Business Section (Accent Yellow Background) -->
+    <section id="franchise" class="py-20 text-center bg-kdd-accent border-t-8 border-kdd-dark">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-kdd-dark mb-6">Join Our <span class="text-kdd-muted">Franchise.</span></h2>
+            <p class="text-lg text-kdd-dark mb-8">
+                Ready to bring the authentic taste of Dua Darjat to your city? We offer a comprehensive franchise program, combining proven operational success with a beloved local brand identity.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8 text-kdd-dark text-left mb-10">
+                <div class="p-6 bg-kdd-light-bg rounded-xl shadow-xl">
+                    <h3 class="text-2xl font-extrabold mb-3">Proven Model</h3>
+                    <p class="text-sm text-kdd-muted">Benefit from our streamlined supply chain and efficient, high-volume store layout.</p>
+                </div>
+                <div class="p-6 bg-kdd-light-bg rounded-xl shadow-xl">
+                    <h3 class="text-2xl font-extrabold mb-3">Full Support</h3>
+                    <p class="text-sm text-kdd-muted">We provide full training, site selection assistance, and marketing resources.</p>
+                </div>
+                <div class="p-6 bg-kdd-light-bg rounded-xl shadow-xl">
+                    <h3 class="text-2xl font-extrabold mb-3">Authentic Brand</h3>
+                    <p class="text-sm text-kdd-muted">Invest in a respected brand known for quality, heritage, and unique flavor profiles.</p>
+                </div>
+            </div>
+            <a href="#" class="inline-block mt-8 text-lg font-bold bg-kdd-dark text-white px-10 py-4 rounded-xl shadow-2xl hover:bg-opacity-90 transition duration-300 transform hover:scale-[1.02]">
+                Inquire About Franchising
+            </a>
+        </div>
+    </section>
+
+    <!-- 5. Find Our Outlet Section (White Background) -->
+    <section id="locations" class="py-20 bg-kdd-light-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="section-title text-kdd-dark mb-6">Find Our <span class="text-kdd-muted">Outlet.</span></h2>
+            <p class="text-lg text-kdd-dark mb-12 max-w-2xl mx-auto">
+                Discover the nearest Kopi Dua Darjat outlet. Visit us to experience our warm hospitality and expertly brewed coffee in person. (Note: We currently do not offer a pick-up service).
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <!-- Primary button in Dark Black -->
+                <button class="text-lg font-bold bg-kdd-dark text-white px-8 py-3 rounded-xl hover:bg-gray-700 transition duration-300 shadow-lg">
+                    View All Locations Map
+                </button>
+                <!-- Secondary button uses Dark border and text -->
+                <button class="text-lg font-bold border-2 border-kdd-dark text-kdd-dark px-8 py-3 rounded-xl hover:bg-kdd-dark hover:text-white transition duration-300">
+                    Contact Our Support Team
+                </button>
+            </div>
+
+            <!-- Mock Location List -->
+            <div class="mt-16 grid md:grid-cols-3 gap-8">
+                <div class="p-6 bg-kdd-accent/30 rounded-xl border-2 border-kdd-accent shadow-md">
+                    <h3 class="text-2xl font-bold mb-2 text-kdd-dark">Mid Valley Megamall</h3>
+                    <p class="text-kdd-muted">Lot T-002, Level 3</p>
+                    <p class="text-sm font-bold mt-4 text-kdd-dark">Open Daily: 10:00 AM - 10:00 PM</p>
+                </div>
+                <div class="p-6 bg-kdd-accent/30 rounded-xl border-2 border-kdd-accent shadow-md">
+                    <h3 class="text-2xl font-bold mb-2 text-kdd-dark">Bandar Utama</h3>
+                    <p class="text-kdd-muted">No. 12, Jalan BU 1/1, Damansara</p>
+                    <p class="text-sm font-bold mt-4 text-kdd-dark">Open Daily: 7:30 AM - 6:00 PM</p>
+                </div>
+                <div class="p-6 bg-kdd-accent/30 rounded-xl border-2 border-kdd-accent shadow-md">
+                    <h3 class="text-2xl font-bold mb-2 text-kdd-dark">Jalan Raja Chulan</h3>
+                    <p class="text-kdd-muted">Ground Floor, Menara KL</p>
+                    <p class="text-sm font-bold mt-4 text-kdd-dark">Mon-Fri: 8:00 AM - 5:30 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (White Background) -->
+    <footer class="bg-kdd-light-bg border-t border-gray-200 p-8">
+        <div class="max-w-7xl mx-auto text-center md:text-left">
+            <p class="text-center text-sm text-kdd-muted">&copy; 2024 Kopi Dua Darjat. All Rights Reserved. Crafted with care in Malaysia.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for handling the menu tabs
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.menu-tab');
+            const nakKopiSection = document.getElementById('nak-kopi');
+            const taknakKopiSection = document.getElementById('taknak-kopi');
+            // const nakMakanSection = document.getElementById('nak-makan'); // Removed
+            const seasonalSection = document.getElementById('seasonal'); 
+
+            const setActiveTab = (target) => {
+                tabs.forEach(tab => {
+                    // Inactive classes (Dark border/text on light BG)
+                    const inactiveClasses = ['border-2', 'border-kdd-dark', 'text-kdd-dark', 'hover:bg-kdd-dark', 'hover:text-white', 'shadow-none', 'bg-transparent'];
+
+                    if (tab.getAttribute('data-target') === target) {
+                        // Active state (Dark BG, White text)
+                        tab.classList.remove(...inactiveClasses);
+                        tab.classList.add('bg-kdd-dark', 'text-white', 'shadow-lg');
+                    } else {
+                        // Inactive state
+                        tab.classList.remove('bg-kdd-dark', 'text-white', 'shadow-lg');
+                        tab.classList.add(...inactiveClasses);
+                    }
+                });
+            };
+
+            const showSection = (sectionElement, isVisible) => {
+                if (isVisible) {
+                    sectionElement.classList.remove('hidden');
+                } else {
+                    sectionElement.classList.add('hidden');
+                }
+            };
+
+            const switchMenu = (target) => {
+                // Logic to determine which sections to display
+                const showNakKopi = (target === 'nak-kopi' || target === 'all');
+                const showTaknakKopi = (target === 'taknak-kopi' || target === 'all');
+                // const showNakMakan = (target === 'nak-makan' || target === 'all'); // Removed
+                const showSeasonal = (target === 'seasonal' || target === 'all');
+
+                showSection(nakKopiSection, showNakKopi);
+                showSection(taknakKopiSection, showTaknakKopi);
+                // showSection(nakMakanSection, showNakMakan); // Removed
+                showSection(seasonalSection, showSeasonal); 
+
+                setActiveTab(target);
+            };
+
+            // Set default to 'all' on load
+            switchMenu('all');
+
+            // Add click listeners to tabs
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    const target = e.target.getAttribute('data-target');
+                    switchMenu(target);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
